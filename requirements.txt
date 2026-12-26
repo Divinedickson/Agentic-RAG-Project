@@ -4,3 +4,5 @@ langchain
 langchain-openai
 python-dotenv
 pypdf
+langchain-community
+langchain-huggingface
