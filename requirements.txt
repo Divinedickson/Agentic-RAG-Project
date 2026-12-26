@@ -6,3 +6,4 @@ python-dotenv
 pypdf
 langchain-community
 langchain-huggingface
+beautifulsoup4
