@@ -7,3 +7,5 @@ pypdf
 langchain-community
 langchain-huggingface
 beautifulsoup4
+chromadb
+langchain-chroma
