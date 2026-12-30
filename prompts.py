@@ -56,7 +56,7 @@ no
 #QUERY REWRITE PROMPT
 #-----------------------------
 
-REWRITE_QUERY="""
+REWRITE_PROMPT="""
 You are an expert query rewriting system
 
 Original Question:

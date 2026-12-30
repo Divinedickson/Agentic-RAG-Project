@@ -3,7 +3,7 @@ import json
 
 
 from pypdf import PdfReader
-from indexing import generated_document_metadata
+from indexing import generate_document_metadata
 
 #=============================
 #LOAD SINGLE PDF
@@ -51,7 +51,7 @@ def load_documents(data_folder="data"):
 
             content=load_pdf(file_path)
 
-            metadata=generated_document_metadata(
+            metadata=generate_document_metadata(
                 {
                     "content":content
                 }

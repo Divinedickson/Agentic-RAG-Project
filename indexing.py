@@ -1,4 +1,5 @@
 import os
+from langsmith import traceable
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -11,7 +12,10 @@ llm = ChatOpenAI(
     temperature=0
 )
 
-
+@traceable(
+    name="Generate Document Metadata",
+    run_type="chain"
+)
 def generate_document_metadata(document):
 
     prompt= f"""

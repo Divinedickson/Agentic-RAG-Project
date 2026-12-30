@@ -179,7 +179,6 @@ def generate_answer(state):
     ])
 
     return {
-
         "answer": response.content
     }
 
