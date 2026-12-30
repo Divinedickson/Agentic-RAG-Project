@@ -77,8 +77,23 @@ if st.button("Run Agentic RAG"):
                     "retrieval_reasoning": "",
 
                     "answer": ""
+                },
+
+                config={
+                    "run_name": "Agentic RAG Query",
+
+                    "tags": [
+                        "agentic-rag",
+                        "streamlit",
+                        "production-demo"
+                    ],
+
+                    "metadata": {
+                        "original_query": query
+                    }
                 }
             )
+
 
         # ==================================
         # RETRIEVAL REASONING
@@ -94,6 +109,7 @@ if st.button("Run Agentic RAG"):
                 "No reasoning available."
             )
         )
+
 
         # ==================================
         # RETRIEVAL EVALUATION
@@ -116,6 +132,7 @@ if st.button("Run Agentic RAG"):
             st.warning(
                 "Retrieval required query improvement."
             )
+
 
         # ==================================
         # QUERY IMPROVEMENT
@@ -141,6 +158,7 @@ if st.button("Run Agentic RAG"):
 """
             )
 
+
         # ==================================
         # RETRIEVED DOCUMENTS
         # ==================================
@@ -162,9 +180,13 @@ if st.button("Run Agentic RAG"):
                     f"""
 ### Metadata
 
-{doc.get('metadata', 'No metadata available')}
+{doc.get(
+    'metadata',
+    'No metadata available.'
+)}
 """
                 )
+
 
         # ==================================
         # AGENT WORKFLOW
@@ -203,6 +225,7 @@ if st.button("Run Agentic RAG"):
         st.success(
             "Answer Generated"
         )
+
 
         # ==================================
         # FINAL ANSWER

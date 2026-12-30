@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from langsmith import traceable
 load_dotenv()
 
 from langchain_openai import ChatOpenAI
@@ -17,7 +18,10 @@ llm = ChatOpenAI(
 #--------------------------\
 #RETRIEVE DOCUMENTS
 #--------------------------\
-
+@traceable(
+    name="Retrieve Documents",
+    run_type="chain"
+)
 def retrieve_documents(state):
 
     query = state["current_query"]
@@ -70,7 +74,10 @@ def retrieve_documents(state):
 
 from prompts import GRADE_PROMPT
 
-
+@traceable(
+    name="Grade Retrieved Documents",
+    run_type="chain"
+)
 def grade_documents(state):
 
     query = state["current_query"]
@@ -118,7 +125,10 @@ def grade_documents(state):
 
 from prompts import REWRITE_PROMPT
 
-
+@traceable(
+    name="Rewrite Query",
+    run_type="chain"
+)
 def rewrite_query(state):
 
     query = state["current_query"]
@@ -149,7 +159,10 @@ def rewrite_query(state):
 
 from prompts import ANSWER_PROMPT
 
-
+@traceable(
+    name="Generate Final Answer",
+    run_type="chain"
+)
 def generate_answer(state):
 
     query = state["current_query"]
