@@ -270,3 +270,20 @@ def generate_answer(state):
         "answer": response.content
     }
 
+# ==========================================================
+# OUTPUT GUARDRAIL
+# ==========================================================
+
+def output_guardrail_node(state):
+
+    answer = state["answer"]
+
+    result = apply_output_guardrails(
+        answer
+    )
+
+    return {
+        "answer": result["answer"],
+        "output_pii_detected": result["pii_detected"],
+        "output_safety_result": result["safety_result"],
+    }
