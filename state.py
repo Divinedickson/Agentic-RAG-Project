@@ -1,19 +1,66 @@
 from typing import TypedDict
 
+
 class AgentState(TypedDict):
 
-    query:str
+    # ========================================================
+    # ORIGINAL QUERY
+    # ========================================================
+
+    query: str
+
+    # ========================================================
+    # CURRENT QUERY
+    # ========================================================
 
     current_query: str
-    
+
+    # ========================================================
+    # REWRITTEN QUERY
+    # ========================================================
+
     rewritten_query: str
+
+    # ========================================================
+    # DOCUMENTS
+    # ========================================================
 
     documents: list
 
     retrieved_docs: list
 
-    retrieval_grade:str
+    # ========================================================
+    # RETRIEVAL
+    # ========================================================
 
-    retrieval_reasoning:str
+    retrieval_grade: str
 
-    answer:str
+    retrieval_reasoning: str
+
+    # ========================================================
+    # FINAL ANSWER
+    # ========================================================
+
+    answer: str
+
+    # ========================================================
+    # GUARDRAILS
+    # ========================================================
+
+    guardrail_blocked: bool
+
+    guardrail_reason: str
+
+    guardrail_message: str
+
+    input_pii_detected: bool
+
+    output_pii_detected: bool
+
+    output_safety_result: str
+
+    # ========================================================
+    # QUERY REWRITE CONTROL
+    # ========================================================
+
+    rewrite_count: int
