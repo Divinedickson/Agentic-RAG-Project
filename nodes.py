@@ -6,6 +6,11 @@ load_dotenv()
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage
 
+from guardrails import (
+    apply_input_guardrails,
+    apply_output_guardrails
+)
+
 
 from prompts import RETRIEVAL_PROMPT
 
@@ -14,6 +19,76 @@ llm = ChatOpenAI(
     api_key=os.getenv("CHAT_API_KEY"),
     temperature=0
 )
+
+# ==========================================================
+# INPUT GUARDRAIL
+# ==========================================================
+
+def input_guardrail_node(state):
+
+    user_question = state["query"]
+
+    result = apply_input_guardrails(
+        user_question
+    )
+
+    # ------------------------------------------------------
+    # BLOCKED
+    # ------------------------------------------------------
+
+    if not result["allowed"]:
+
+        return {
+            "guardrail_blocked": True,
+            "guardrail_reason": result["reason"],
+            "guardrail_message": result["message"],
+            "input_pii_detected": False,
+        }
+
+    # ------------------------------------------------------
+    # PASSED
+    # ------------------------------------------------------
+
+    return {
+        "query": user_question,
+        "current_query": result["text"],
+        "guardrail_blocked": False,
+        "guardrail_reason": result["reason"],
+        "guardrail_message": "",
+        "input_pii_detected": result["pii_detected"],
+    }
+
+
+# ==========================================================
+# INPUT GUARDRAIL ROUTER
+# ==========================================================
+
+def route_after_input_guardrail(state):
+
+    if state.get(
+        "guardrail_blocked",
+        False
+    ):
+
+        return "blocked"
+
+    return "continue"
+
+
+# ==========================================================
+# BLOCKED RESPONSE
+# ==========================================================
+
+def guardrail_response_node(state):
+
+    return {
+        "answer": state.get(
+            "guardrail_message",
+            "I can't process this request."
+        )
+    }
+
+
 
 #--------------------------\
 #RETRIEVE DOCUMENTS
